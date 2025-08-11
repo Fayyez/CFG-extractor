@@ -1,0 +1,3210 @@
+{
+  "analysis_metadata": {
+    "input_file": "llvm-storage/cJson_client.ll",
+    "analysis_timestamp": 1754537742.00984,
+    "processor_version": "1.0"
+  },
+  "ir_statistics": {
+    "total_functions": 106,
+    "total_basic_blocks": 583,
+    "total_global_variables": 2
+  },
+  "input_processing_analysis": {
+    "input_apis_found": {
+      "memory_input": [
+        {
+          "calling_function": "cJSON_SetValuestring",
+          "called_function": "strcpy",
+          "basic_block": "60",
+          "instruction": "%65 = call ptr @strcpy(ptr noundef %63, ptr noundef %64) #8"
+        },
+        {
+          "calling_function": "cJSON_Print",
+          "called_function": "strcpy",
+          "basic_block": "25",
+          "instruction": "%27 = call ptr @strcpy(ptr noundef %26, ptr noundef @.str.2) #8"
+        },
+        {
+          "calling_function": "cJSON_Print",
+          "called_function": "strcpy",
+          "basic_block": "34",
+          "instruction": "%36 = call ptr @strcpy(ptr noundef %35, ptr noundef @.str.3) #8"
+        },
+        {
+          "calling_function": "cJSON_Print",
+          "called_function": "strcpy",
+          "basic_block": "43",
+          "instruction": "%45 = call ptr @strcpy(ptr noundef %44, ptr noundef @.str.4) #8"
+        },
+        {
+          "calling_function": "cJSON_Print",
+          "called_function": "strcpy",
+          "basic_block": "23",
+          "instruction": "%25 = call ptr @strcpy(ptr noundef %24, ptr noundef @.str.9) #8"
+        }
+      ],
+      "parsing": [
+        {
+          "calling_function": "cJSON_ParseWithLengthOpts",
+          "called_function": "strtod",
+          "basic_block": "110",
+          "instruction": "%112 = call double @strtod(ptr noundef %111, ptr noundef %7) #8"
+        }
+      ]
+    },
+    "validation_patterns": [
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_GetErrorPtr::entry",
+        "instruction": "%2 = load i64, ptr getelementptr inbounds (%struct.error, ptr @global_error, i32 0, i32 1), align 8",
+        "opcode": "unknown"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_GetErrorPtr::entry",
+        "instruction": "%3 = getelementptr inbounds i8, ptr %1, i64 %2",
+        "opcode": "unknown"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_GetStringValue::entry",
+        "instruction": "%6 = icmp ne i32 %5, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_GetStringValue::8",
+        "instruction": "%10 = getelementptr inbounds %struct.cJSON, ptr %9, i32 0, i32 4",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_IsString::entry",
+        "instruction": "%5 = icmp eq ptr %4, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_IsString::7",
+        "instruction": "%9 = getelementptr inbounds %struct.cJSON, ptr %8, i32 0, i32 3",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_IsString::7",
+        "instruction": "%12 = icmp eq i32 %11, 16",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_GetNumberValue::entry",
+        "instruction": "%6 = icmp ne i32 %5, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_GetNumberValue::8",
+        "instruction": "%10 = getelementptr inbounds %struct.cJSON, ptr %9, i32 0, i32 6",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_IsNumber::entry",
+        "instruction": "%5 = icmp eq ptr %4, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_IsNumber::7",
+        "instruction": "%9 = getelementptr inbounds %struct.cJSON, ptr %8, i32 0, i32 3",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_IsNumber::7",
+        "instruction": "%12 = icmp eq i32 %11, 8",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_InitHooks::entry",
+        "instruction": "%4 = icmp eq ptr %3, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_InitHooks::5",
+        "instruction": "store ptr @free, ptr getelementptr inbounds (%struct.internal_hooks, ptr @global_hooks, i32 0, i32 1), align 8",
+        "opcode": "store"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_InitHooks::5",
+        "instruction": "store ptr @realloc, ptr getelementptr inbounds (%struct.internal_hooks, ptr @global_hooks, i32 0, i32 2), align 8",
+        "opcode": "store"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_InitHooks::6",
+        "instruction": "%8 = getelementptr inbounds %struct.cJSON_Hooks, ptr %7, i32 0, i32 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_InitHooks::6",
+        "instruction": "%10 = icmp ne ptr %9, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_InitHooks::11",
+        "instruction": "%13 = getelementptr inbounds %struct.cJSON_Hooks, ptr %12, i32 0, i32 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_InitHooks::15",
+        "instruction": "store ptr @free, ptr getelementptr inbounds (%struct.internal_hooks, ptr @global_hooks, i32 0, i32 1), align 8",
+        "opcode": "store"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_InitHooks::15",
+        "instruction": "%17 = getelementptr inbounds %struct.cJSON_Hooks, ptr %16, i32 0, i32 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_InitHooks::15",
+        "instruction": "%19 = icmp ne ptr %18, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_InitHooks::20",
+        "instruction": "%22 = getelementptr inbounds %struct.cJSON_Hooks, ptr %21, i32 0, i32 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_InitHooks::20",
+        "instruction": "store ptr %23, ptr getelementptr inbounds (%struct.internal_hooks, ptr @global_hooks, i32 0, i32 1), align 8",
+        "opcode": "store"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_InitHooks::24",
+        "instruction": "store ptr null, ptr getelementptr inbounds (%struct.internal_hooks, ptr @global_hooks, i32 0, i32 2), align 8",
+        "opcode": "store"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_InitHooks::24",
+        "instruction": "%26 = icmp eq ptr %25, @malloc",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_InitHooks::27",
+        "instruction": "%28 = load ptr, ptr getelementptr inbounds (%struct.internal_hooks, ptr @global_hooks, i32 0, i32 1), align 8",
+        "opcode": "load"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_InitHooks::27",
+        "instruction": "%29 = icmp eq ptr %28, @free",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_InitHooks::30",
+        "instruction": "store ptr @realloc, ptr getelementptr inbounds (%struct.internal_hooks, ptr @global_hooks, i32 0, i32 2), align 8",
+        "opcode": "store"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Delete::4",
+        "instruction": "%6 = icmp ne ptr %5, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Delete::7",
+        "instruction": "%9 = getelementptr inbounds %struct.cJSON, ptr %8, i32 0, i32 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Delete::7",
+        "instruction": "%12 = getelementptr inbounds %struct.cJSON, ptr %11, i32 0, i32 3",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Delete::7",
+        "instruction": "%15 = icmp ne i32 %14, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Delete::16",
+        "instruction": "%18 = getelementptr inbounds %struct.cJSON, ptr %17, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Delete::16",
+        "instruction": "%20 = icmp ne ptr %19, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Delete::21",
+        "instruction": "%23 = getelementptr inbounds %struct.cJSON, ptr %22, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Delete::25",
+        "instruction": "%27 = getelementptr inbounds %struct.cJSON, ptr %26, i32 0, i32 3",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Delete::25",
+        "instruction": "%30 = icmp ne i32 %29, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Delete::31",
+        "instruction": "%33 = getelementptr inbounds %struct.cJSON, ptr %32, i32 0, i32 4",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Delete::31",
+        "instruction": "%35 = icmp ne ptr %34, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Delete::36",
+        "instruction": "%37 = load ptr, ptr getelementptr inbounds (%struct.internal_hooks, ptr @global_hooks, i32 0, i32 1), align 8",
+        "opcode": "load"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Delete::36",
+        "instruction": "%39 = getelementptr inbounds %struct.cJSON, ptr %38, i32 0, i32 4",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Delete::36",
+        "instruction": "%42 = getelementptr inbounds %struct.cJSON, ptr %41, i32 0, i32 4",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Delete::43",
+        "instruction": "%45 = getelementptr inbounds %struct.cJSON, ptr %44, i32 0, i32 3",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Delete::43",
+        "instruction": "%48 = icmp ne i32 %47, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Delete::49",
+        "instruction": "%51 = getelementptr inbounds %struct.cJSON, ptr %50, i32 0, i32 7",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Delete::49",
+        "instruction": "%53 = icmp ne ptr %52, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Delete::54",
+        "instruction": "%55 = load ptr, ptr getelementptr inbounds (%struct.internal_hooks, ptr @global_hooks, i32 0, i32 1), align 8",
+        "opcode": "load"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Delete::54",
+        "instruction": "%57 = getelementptr inbounds %struct.cJSON, ptr %56, i32 0, i32 7",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Delete::54",
+        "instruction": "%60 = getelementptr inbounds %struct.cJSON, ptr %59, i32 0, i32 7",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Delete::61",
+        "instruction": "%62 = load ptr, ptr getelementptr inbounds (%struct.internal_hooks, ptr @global_hooks, i32 0, i32 1), align 8",
+        "opcode": "load"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_SetNumberHelper::entry",
+        "instruction": "%6 = fcmp oge double %5, 0x41DFFFFFFFC00000",
+        "opcode": "fcmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_SetNumberHelper::7",
+        "instruction": "%9 = getelementptr inbounds %struct.cJSON, ptr %8, i32 0, i32 5",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_SetNumberHelper::10",
+        "instruction": "%12 = fcmp ole double %11, 0xC1E0000000000000",
+        "opcode": "fcmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_SetNumberHelper::13",
+        "instruction": "%15 = getelementptr inbounds %struct.cJSON, ptr %14, i32 0, i32 5",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_SetNumberHelper::16",
+        "instruction": "%20 = getelementptr inbounds %struct.cJSON, ptr %19, i32 0, i32 5",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_SetNumberHelper::22",
+        "instruction": "%25 = getelementptr inbounds %struct.cJSON, ptr %24, i32 0, i32 6",
+        "opcode": "unknown"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_SetValuestring::entry",
+        "instruction": "%10 = icmp eq ptr %9, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_SetValuestring::11",
+        "instruction": "%13 = getelementptr inbounds %struct.cJSON, ptr %12, i32 0, i32 3",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_SetValuestring::11",
+        "instruction": "%16 = icmp ne i32 %15, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_SetValuestring::17",
+        "instruction": "%19 = getelementptr inbounds %struct.cJSON, ptr %18, i32 0, i32 3",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_SetValuestring::17",
+        "instruction": "%22 = icmp ne i32 %21, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_SetValuestring::24",
+        "instruction": "%26 = getelementptr inbounds %struct.cJSON, ptr %25, i32 0, i32 4",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_SetValuestring::24",
+        "instruction": "%28 = icmp eq ptr %27, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_SetValuestring::29",
+        "instruction": "%31 = icmp eq ptr %30, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_SetValuestring::33",
+        "instruction": "%37 = getelementptr inbounds %struct.cJSON, ptr %36, i32 0, i32 4",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_SetValuestring::33",
+        "instruction": "%42 = icmp ule i64 %40, %41",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_SetValuestring::43",
+        "instruction": "%46 = getelementptr inbounds i8, ptr %44, i64 %45",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_SetValuestring::43",
+        "instruction": "%48 = getelementptr inbounds %struct.cJSON, ptr %47, i32 0, i32 4",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_SetValuestring::43",
+        "instruction": "%50 = icmp ult ptr %46, %49",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_SetValuestring::51",
+        "instruction": "%53 = getelementptr inbounds %struct.cJSON, ptr %52, i32 0, i32 4",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_SetValuestring::51",
+        "instruction": "%56 = getelementptr inbounds i8, ptr %54, i64 %55",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_SetValuestring::51",
+        "instruction": "%58 = icmp ult ptr %56, %57",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_SetValuestring::60",
+        "instruction": "%62 = getelementptr inbounds %struct.cJSON, ptr %61, i32 0, i32 4",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_SetValuestring::60",
+        "instruction": "%67 = getelementptr inbounds %struct.cJSON, ptr %66, i32 0, i32 4",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_SetValuestring::69",
+        "instruction": "%73 = icmp eq ptr %72, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_SetValuestring::75",
+        "instruction": "%77 = getelementptr inbounds %struct.cJSON, ptr %76, i32 0, i32 4",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_SetValuestring::75",
+        "instruction": "%79 = icmp ne ptr %78, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_SetValuestring::80",
+        "instruction": "%82 = getelementptr inbounds %struct.cJSON, ptr %81, i32 0, i32 4",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_SetValuestring::84",
+        "instruction": "%87 = getelementptr inbounds %struct.cJSON, ptr %86, i32 0, i32 4",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_free::entry",
+        "instruction": "%3 = load ptr, ptr getelementptr inbounds (%struct.internal_hooks, ptr @global_hooks, i32 0, i32 1), align 8",
+        "opcode": "unknown"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_ParseWithOpts::entry",
+        "instruction": "%10 = icmp eq ptr null, %9",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ParseWithLengthOpts::entry",
+        "instruction": "store i64 0, ptr getelementptr inbounds (%struct.error, ptr @global_error, i32 0, i32 1), align 8",
+        "opcode": "store"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_ParseWithLengthOpts::entry",
+        "instruction": "%14 = icmp eq ptr %13, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_ParseWithLengthOpts::15",
+        "instruction": "%17 = icmp eq i64 0, %16",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ParseWithLengthOpts::19",
+        "instruction": "%21 = getelementptr inbounds %struct.parse_buffer, ptr %10, i32 0, i32 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ParseWithLengthOpts::19",
+        "instruction": "%23 = getelementptr inbounds %struct.parse_buffer, ptr %10, i32 0, i32 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ParseWithLengthOpts::19",
+        "instruction": "%24 = getelementptr inbounds %struct.parse_buffer, ptr %10, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ParseWithLengthOpts::19",
+        "instruction": "%25 = getelementptr inbounds %struct.parse_buffer, ptr %10, i32 0, i32 4",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_ParseWithLengthOpts::19",
+        "instruction": "%28 = icmp eq ptr %27, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_ParseWithLengthOpts::30",
+        "instruction": "%35 = icmp ne i32 %34, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_ParseWithLengthOpts::37",
+        "instruction": "%39 = icmp ne i32 %38, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ParseWithLengthOpts::40",
+        "instruction": "%42 = getelementptr inbounds %struct.parse_buffer, ptr %10, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ParseWithLengthOpts::40",
+        "instruction": "%44 = getelementptr inbounds %struct.parse_buffer, ptr %10, i32 0, i32 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_ParseWithLengthOpts::40",
+        "instruction": "%46 = icmp uge i64 %43, %45",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ParseWithLengthOpts::47",
+        "instruction": "%48 = getelementptr inbounds %struct.parse_buffer, ptr %10, i32 0, i32 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ParseWithLengthOpts::47",
+        "instruction": "%50 = getelementptr inbounds %struct.parse_buffer, ptr %10, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ParseWithLengthOpts::47",
+        "instruction": "%52 = getelementptr inbounds i8, ptr %49, i64 %51",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ParseWithLengthOpts::47",
+        "instruction": "%53 = getelementptr inbounds i8, ptr %52, i64 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_ParseWithLengthOpts::47",
+        "instruction": "%56 = icmp ne i32 %55, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_ParseWithLengthOpts::59",
+        "instruction": "%61 = icmp ne ptr %60, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ParseWithLengthOpts::62",
+        "instruction": "%63 = getelementptr inbounds %struct.parse_buffer, ptr %10, i32 0, i32 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ParseWithLengthOpts::62",
+        "instruction": "%65 = getelementptr inbounds %struct.parse_buffer, ptr %10, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ParseWithLengthOpts::62",
+        "instruction": "%67 = getelementptr inbounds i8, ptr %64, i64 %66",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_ParseWithLengthOpts::71",
+        "instruction": "%73 = icmp ne ptr %72, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_ParseWithLengthOpts::76",
+        "instruction": "%78 = icmp ne ptr %77, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ParseWithLengthOpts::79",
+        "instruction": "%81 = getelementptr inbounds %struct.error, ptr %12, i32 0, i32 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ParseWithLengthOpts::79",
+        "instruction": "%82 = getelementptr inbounds %struct.error, ptr %12, i32 0, i32 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ParseWithLengthOpts::79",
+        "instruction": "%83 = getelementptr inbounds %struct.parse_buffer, ptr %10, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ParseWithLengthOpts::79",
+        "instruction": "%85 = getelementptr inbounds %struct.parse_buffer, ptr %10, i32 0, i32 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_ParseWithLengthOpts::79",
+        "instruction": "%87 = icmp ult i64 %84, %86",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ParseWithLengthOpts::88",
+        "instruction": "%89 = getelementptr inbounds %struct.parse_buffer, ptr %10, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ParseWithLengthOpts::88",
+        "instruction": "%91 = getelementptr inbounds %struct.error, ptr %12, i32 0, i32 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ParseWithLengthOpts::92",
+        "instruction": "%93 = getelementptr inbounds %struct.parse_buffer, ptr %10, i32 0, i32 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_ParseWithLengthOpts::92",
+        "instruction": "%95 = icmp ugt i64 %94, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ParseWithLengthOpts::96",
+        "instruction": "%97 = getelementptr inbounds %struct.parse_buffer, ptr %10, i32 0, i32 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ParseWithLengthOpts::96",
+        "instruction": "%100 = getelementptr inbounds %struct.error, ptr %12, i32 0, i32 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_ParseWithLengthOpts::102",
+        "instruction": "%104 = icmp ne ptr %103, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ParseWithLengthOpts::105",
+        "instruction": "%106 = getelementptr inbounds %struct.error, ptr %12, i32 0, i32 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ParseWithLengthOpts::105",
+        "instruction": "%108 = getelementptr inbounds %struct.error, ptr %12, i32 0, i32 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ParseWithLengthOpts::105",
+        "instruction": "%110 = getelementptr inbounds i8, ptr %107, i64 %109",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_PrintBuffered::entry",
+        "instruction": "%10 = icmp slt i32 %9, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_PrintBuffered::12",
+        "instruction": "%17 = getelementptr inbounds %struct.printbuffer, ptr %8, i32 0, i32 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_PrintBuffered::12",
+        "instruction": "%18 = getelementptr inbounds %struct.printbuffer, ptr %8, i32 0, i32 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_PrintBuffered::12",
+        "instruction": "%20 = icmp ne ptr %19, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_PrintBuffered::22",
+        "instruction": "%25 = getelementptr inbounds %struct.printbuffer, ptr %8, i32 0, i32 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_PrintBuffered::22",
+        "instruction": "%26 = getelementptr inbounds %struct.printbuffer, ptr %8, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_PrintBuffered::22",
+        "instruction": "%27 = getelementptr inbounds %struct.printbuffer, ptr %8, i32 0, i32 4",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_PrintBuffered::22",
+        "instruction": "%29 = getelementptr inbounds %struct.printbuffer, ptr %8, i32 0, i32 5",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_PrintBuffered::22",
+        "instruction": "%30 = getelementptr inbounds %struct.printbuffer, ptr %8, i32 0, i32 6",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_PrintBuffered::22",
+        "instruction": "%33 = icmp ne i32 %32, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_PrintBuffered::34",
+        "instruction": "%35 = load ptr, ptr getelementptr inbounds (%struct.internal_hooks, ptr @global_hooks, i32 0, i32 1), align 8",
+        "opcode": "load"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_PrintBuffered::34",
+        "instruction": "%36 = getelementptr inbounds %struct.printbuffer, ptr %8, i32 0, i32 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_PrintBuffered::34",
+        "instruction": "%38 = getelementptr inbounds %struct.printbuffer, ptr %8, i32 0, i32 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_PrintBuffered::39",
+        "instruction": "%40 = getelementptr inbounds %struct.printbuffer, ptr %8, i32 0, i32 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_PrintPreallocated::entry",
+        "instruction": "%12 = icmp slt i32 %11, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_PrintPreallocated::13",
+        "instruction": "%15 = icmp eq ptr %14, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_PrintPreallocated::17",
+        "instruction": "%19 = getelementptr inbounds %struct.printbuffer, ptr %10, i32 0, i32 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_PrintPreallocated::17",
+        "instruction": "%22 = getelementptr inbounds %struct.printbuffer, ptr %10, i32 0, i32 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_PrintPreallocated::17",
+        "instruction": "%23 = getelementptr inbounds %struct.printbuffer, ptr %10, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_PrintPreallocated::17",
+        "instruction": "%24 = getelementptr inbounds %struct.printbuffer, ptr %10, i32 0, i32 4",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_PrintPreallocated::17",
+        "instruction": "%26 = getelementptr inbounds %struct.printbuffer, ptr %10, i32 0, i32 5",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_PrintPreallocated::17",
+        "instruction": "%27 = getelementptr inbounds %struct.printbuffer, ptr %10, i32 0, i32 6",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_GetArraySize::entry",
+        "instruction": "%7 = icmp eq ptr %6, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_GetArraySize::9",
+        "instruction": "%11 = getelementptr inbounds %struct.cJSON, ptr %10, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_GetArraySize::13",
+        "instruction": "%15 = icmp ne ptr %14, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_GetArraySize::16",
+        "instruction": "%20 = getelementptr inbounds %struct.cJSON, ptr %19, i32 0, i32 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_GetArrayItem::entry",
+        "instruction": "%7 = icmp slt i32 %6, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_AddItemReferenceToArray::entry",
+        "instruction": "%7 = icmp eq ptr %6, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_AddItemReferenceToObject::entry",
+        "instruction": "%9 = icmp eq ptr %8, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_AddItemReferenceToObject::10",
+        "instruction": "%12 = icmp eq ptr %11, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_AddNullToObject::entry",
+        "instruction": "%12 = icmp ne i32 %11, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateNull::entry",
+        "instruction": "%4 = icmp ne ptr %3, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_CreateNull::5",
+        "instruction": "%7 = getelementptr inbounds %struct.cJSON, ptr %6, i32 0, i32 3",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_AddTrueToObject::entry",
+        "instruction": "%12 = icmp ne i32 %11, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateTrue::entry",
+        "instruction": "%4 = icmp ne ptr %3, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_CreateTrue::5",
+        "instruction": "%7 = getelementptr inbounds %struct.cJSON, ptr %6, i32 0, i32 3",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_AddFalseToObject::entry",
+        "instruction": "%12 = icmp ne i32 %11, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateFalse::entry",
+        "instruction": "%4 = icmp ne ptr %3, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_CreateFalse::5",
+        "instruction": "%7 = getelementptr inbounds %struct.cJSON, ptr %6, i32 0, i32 3",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_AddBoolToObject::entry",
+        "instruction": "%15 = icmp ne i32 %14, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateBool::entry",
+        "instruction": "%6 = icmp ne ptr %5, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateBool::7",
+        "instruction": "%9 = icmp ne i32 %8, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_CreateBool::7",
+        "instruction": "%13 = getelementptr inbounds %struct.cJSON, ptr %12, i32 0, i32 3",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_AddNumberToObject::entry",
+        "instruction": "%15 = icmp ne i32 %14, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateNumber::entry",
+        "instruction": "%6 = icmp ne ptr %5, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_CreateNumber::7",
+        "instruction": "%9 = getelementptr inbounds %struct.cJSON, ptr %8, i32 0, i32 3",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_CreateNumber::7",
+        "instruction": "%12 = getelementptr inbounds %struct.cJSON, ptr %11, i32 0, i32 6",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateNumber::7",
+        "instruction": "%14 = fcmp oge double %13, 0x41DFFFFFFFC00000",
+        "opcode": "fcmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_CreateNumber::15",
+        "instruction": "%17 = getelementptr inbounds %struct.cJSON, ptr %16, i32 0, i32 5",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateNumber::18",
+        "instruction": "%20 = fcmp ole double %19, 0xC1E0000000000000",
+        "opcode": "fcmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_CreateNumber::21",
+        "instruction": "%23 = getelementptr inbounds %struct.cJSON, ptr %22, i32 0, i32 5",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_CreateNumber::24",
+        "instruction": "%28 = getelementptr inbounds %struct.cJSON, ptr %27, i32 0, i32 5",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_AddStringToObject::entry",
+        "instruction": "%15 = icmp ne i32 %14, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateString::entry",
+        "instruction": "%7 = icmp ne ptr %6, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_CreateString::8",
+        "instruction": "%10 = getelementptr inbounds %struct.cJSON, ptr %9, i32 0, i32 3",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_CreateString::8",
+        "instruction": "%14 = getelementptr inbounds %struct.cJSON, ptr %13, i32 0, i32 4",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_CreateString::8",
+        "instruction": "%16 = getelementptr inbounds %struct.cJSON, ptr %15, i32 0, i32 4",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateString::8",
+        "instruction": "%18 = icmp ne ptr %17, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_AddRawToObject::entry",
+        "instruction": "%15 = icmp ne i32 %14, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateRaw::entry",
+        "instruction": "%7 = icmp ne ptr %6, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_CreateRaw::8",
+        "instruction": "%10 = getelementptr inbounds %struct.cJSON, ptr %9, i32 0, i32 3",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_CreateRaw::8",
+        "instruction": "%14 = getelementptr inbounds %struct.cJSON, ptr %13, i32 0, i32 4",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_CreateRaw::8",
+        "instruction": "%16 = getelementptr inbounds %struct.cJSON, ptr %15, i32 0, i32 4",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateRaw::8",
+        "instruction": "%18 = icmp ne ptr %17, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_AddObjectToObject::entry",
+        "instruction": "%12 = icmp ne i32 %11, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateObject::entry",
+        "instruction": "%4 = icmp ne ptr %3, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_CreateObject::5",
+        "instruction": "%7 = getelementptr inbounds %struct.cJSON, ptr %6, i32 0, i32 3",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_AddArrayToObject::entry",
+        "instruction": "%12 = icmp ne i32 %11, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateArray::entry",
+        "instruction": "%4 = icmp ne ptr %3, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_CreateArray::5",
+        "instruction": "%7 = getelementptr inbounds %struct.cJSON, ptr %6, i32 0, i32 3",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_DetachItemViaPointer::entry",
+        "instruction": "%7 = icmp eq ptr %6, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_DetachItemViaPointer::8",
+        "instruction": "%10 = icmp eq ptr %9, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_DetachItemViaPointer::11",
+        "instruction": "%14 = getelementptr inbounds %struct.cJSON, ptr %13, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_DetachItemViaPointer::11",
+        "instruction": "%16 = icmp ne ptr %12, %15",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_DetachItemViaPointer::17",
+        "instruction": "%19 = getelementptr inbounds %struct.cJSON, ptr %18, i32 0, i32 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_DetachItemViaPointer::17",
+        "instruction": "%21 = icmp eq ptr %20, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_DetachItemViaPointer::23",
+        "instruction": "%26 = getelementptr inbounds %struct.cJSON, ptr %25, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_DetachItemViaPointer::23",
+        "instruction": "%28 = icmp ne ptr %24, %27",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_DetachItemViaPointer::29",
+        "instruction": "%31 = getelementptr inbounds %struct.cJSON, ptr %30, i32 0, i32 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_DetachItemViaPointer::29",
+        "instruction": "%34 = getelementptr inbounds %struct.cJSON, ptr %33, i32 0, i32 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_DetachItemViaPointer::29",
+        "instruction": "%36 = getelementptr inbounds %struct.cJSON, ptr %35, i32 0, i32 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_DetachItemViaPointer::37",
+        "instruction": "%39 = getelementptr inbounds %struct.cJSON, ptr %38, i32 0, i32 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_DetachItemViaPointer::37",
+        "instruction": "%41 = icmp ne ptr %40, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_DetachItemViaPointer::42",
+        "instruction": "%44 = getelementptr inbounds %struct.cJSON, ptr %43, i32 0, i32 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_DetachItemViaPointer::42",
+        "instruction": "%47 = getelementptr inbounds %struct.cJSON, ptr %46, i32 0, i32 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_DetachItemViaPointer::42",
+        "instruction": "%49 = getelementptr inbounds %struct.cJSON, ptr %48, i32 0, i32 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_DetachItemViaPointer::50",
+        "instruction": "%53 = getelementptr inbounds %struct.cJSON, ptr %52, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_DetachItemViaPointer::50",
+        "instruction": "%55 = icmp eq ptr %51, %54",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_DetachItemViaPointer::56",
+        "instruction": "%58 = getelementptr inbounds %struct.cJSON, ptr %57, i32 0, i32 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_DetachItemViaPointer::56",
+        "instruction": "%61 = getelementptr inbounds %struct.cJSON, ptr %60, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_DetachItemViaPointer::62",
+        "instruction": "%64 = getelementptr inbounds %struct.cJSON, ptr %63, i32 0, i32 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_DetachItemViaPointer::62",
+        "instruction": "%66 = icmp eq ptr %65, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_DetachItemViaPointer::67",
+        "instruction": "%69 = getelementptr inbounds %struct.cJSON, ptr %68, i32 0, i32 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_DetachItemViaPointer::67",
+        "instruction": "%72 = getelementptr inbounds %struct.cJSON, ptr %71, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_DetachItemViaPointer::67",
+        "instruction": "%74 = getelementptr inbounds %struct.cJSON, ptr %73, i32 0, i32 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_DetachItemViaPointer::76",
+        "instruction": "%78 = getelementptr inbounds %struct.cJSON, ptr %77, i32 0, i32 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_DetachItemViaPointer::76",
+        "instruction": "%80 = getelementptr inbounds %struct.cJSON, ptr %79, i32 0, i32 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_DetachItemFromArray::entry",
+        "instruction": "%7 = icmp slt i32 %6, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_InsertItemInArray::entry",
+        "instruction": "%10 = icmp slt i32 %9, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_InsertItemInArray::11",
+        "instruction": "%13 = icmp eq ptr %12, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_InsertItemInArray::15",
+        "instruction": "%21 = icmp eq ptr %20, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_InsertItemInArray::26",
+        "instruction": "%29 = getelementptr inbounds %struct.cJSON, ptr %28, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_InsertItemInArray::26",
+        "instruction": "%31 = icmp ne ptr %27, %30",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_InsertItemInArray::32",
+        "instruction": "%34 = getelementptr inbounds %struct.cJSON, ptr %33, i32 0, i32 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_InsertItemInArray::32",
+        "instruction": "%36 = icmp eq ptr %35, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_InsertItemInArray::38",
+        "instruction": "%41 = getelementptr inbounds %struct.cJSON, ptr %40, i32 0, i32 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_InsertItemInArray::38",
+        "instruction": "%43 = getelementptr inbounds %struct.cJSON, ptr %42, i32 0, i32 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_InsertItemInArray::38",
+        "instruction": "%46 = getelementptr inbounds %struct.cJSON, ptr %45, i32 0, i32 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_InsertItemInArray::38",
+        "instruction": "%49 = getelementptr inbounds %struct.cJSON, ptr %48, i32 0, i32 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_InsertItemInArray::38",
+        "instruction": "%52 = getelementptr inbounds %struct.cJSON, ptr %51, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_InsertItemInArray::38",
+        "instruction": "%54 = icmp eq ptr %50, %53",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_InsertItemInArray::55",
+        "instruction": "%58 = getelementptr inbounds %struct.cJSON, ptr %57, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_InsertItemInArray::59",
+        "instruction": "%62 = getelementptr inbounds %struct.cJSON, ptr %61, i32 0, i32 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_InsertItemInArray::59",
+        "instruction": "%64 = getelementptr inbounds %struct.cJSON, ptr %63, i32 0, i32 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_ReplaceItemViaPointer::entry",
+        "instruction": "%9 = icmp eq ptr %8, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ReplaceItemViaPointer::10",
+        "instruction": "%12 = getelementptr inbounds %struct.cJSON, ptr %11, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_ReplaceItemViaPointer::10",
+        "instruction": "%14 = icmp eq ptr %13, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_ReplaceItemViaPointer::15",
+        "instruction": "%17 = icmp eq ptr %16, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_ReplaceItemViaPointer::18",
+        "instruction": "%20 = icmp eq ptr %19, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_ReplaceItemViaPointer::22",
+        "instruction": "%25 = icmp eq ptr %23, %24",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ReplaceItemViaPointer::27",
+        "instruction": "%29 = getelementptr inbounds %struct.cJSON, ptr %28, i32 0, i32 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ReplaceItemViaPointer::27",
+        "instruction": "%32 = getelementptr inbounds %struct.cJSON, ptr %31, i32 0, i32 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ReplaceItemViaPointer::27",
+        "instruction": "%34 = getelementptr inbounds %struct.cJSON, ptr %33, i32 0, i32 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ReplaceItemViaPointer::27",
+        "instruction": "%37 = getelementptr inbounds %struct.cJSON, ptr %36, i32 0, i32 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ReplaceItemViaPointer::27",
+        "instruction": "%39 = getelementptr inbounds %struct.cJSON, ptr %38, i32 0, i32 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_ReplaceItemViaPointer::27",
+        "instruction": "%41 = icmp ne ptr %40, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ReplaceItemViaPointer::42",
+        "instruction": "%45 = getelementptr inbounds %struct.cJSON, ptr %44, i32 0, i32 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ReplaceItemViaPointer::42",
+        "instruction": "%47 = getelementptr inbounds %struct.cJSON, ptr %46, i32 0, i32 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ReplaceItemViaPointer::48",
+        "instruction": "%50 = getelementptr inbounds %struct.cJSON, ptr %49, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_ReplaceItemViaPointer::48",
+        "instruction": "%53 = icmp eq ptr %51, %52",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ReplaceItemViaPointer::54",
+        "instruction": "%56 = getelementptr inbounds %struct.cJSON, ptr %55, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ReplaceItemViaPointer::54",
+        "instruction": "%58 = getelementptr inbounds %struct.cJSON, ptr %57, i32 0, i32 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ReplaceItemViaPointer::54",
+        "instruction": "%61 = getelementptr inbounds %struct.cJSON, ptr %60, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_ReplaceItemViaPointer::54",
+        "instruction": "%63 = icmp eq ptr %59, %62",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ReplaceItemViaPointer::64",
+        "instruction": "%67 = getelementptr inbounds %struct.cJSON, ptr %66, i32 0, i32 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ReplaceItemViaPointer::68",
+        "instruction": "%71 = getelementptr inbounds %struct.cJSON, ptr %70, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ReplaceItemViaPointer::72",
+        "instruction": "%74 = getelementptr inbounds %struct.cJSON, ptr %73, i32 0, i32 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_ReplaceItemViaPointer::72",
+        "instruction": "%76 = icmp ne ptr %75, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ReplaceItemViaPointer::77",
+        "instruction": "%80 = getelementptr inbounds %struct.cJSON, ptr %79, i32 0, i32 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ReplaceItemViaPointer::77",
+        "instruction": "%82 = getelementptr inbounds %struct.cJSON, ptr %81, i32 0, i32 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ReplaceItemViaPointer::83",
+        "instruction": "%85 = getelementptr inbounds %struct.cJSON, ptr %84, i32 0, i32 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_ReplaceItemViaPointer::83",
+        "instruction": "%87 = icmp eq ptr %86, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ReplaceItemViaPointer::88",
+        "instruction": "%91 = getelementptr inbounds %struct.cJSON, ptr %90, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ReplaceItemViaPointer::88",
+        "instruction": "%93 = getelementptr inbounds %struct.cJSON, ptr %92, i32 0, i32 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ReplaceItemViaPointer::95",
+        "instruction": "%97 = getelementptr inbounds %struct.cJSON, ptr %96, i32 0, i32 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_ReplaceItemViaPointer::95",
+        "instruction": "%99 = getelementptr inbounds %struct.cJSON, ptr %98, i32 0, i32 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_ReplaceItemInArray::entry",
+        "instruction": "%9 = icmp slt i32 %8, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateStringReference::entry",
+        "instruction": "%6 = icmp ne ptr %5, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_CreateStringReference::7",
+        "instruction": "%9 = getelementptr inbounds %struct.cJSON, ptr %8, i32 0, i32 3",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_CreateStringReference::7",
+        "instruction": "%13 = getelementptr inbounds %struct.cJSON, ptr %12, i32 0, i32 4",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateObjectReference::entry",
+        "instruction": "%6 = icmp ne ptr %5, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_CreateObjectReference::7",
+        "instruction": "%9 = getelementptr inbounds %struct.cJSON, ptr %8, i32 0, i32 3",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_CreateObjectReference::7",
+        "instruction": "%13 = getelementptr inbounds %struct.cJSON, ptr %12, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateArrayReference::entry",
+        "instruction": "%6 = icmp ne ptr %5, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_CreateArrayReference::7",
+        "instruction": "%9 = getelementptr inbounds %struct.cJSON, ptr %8, i32 0, i32 3",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_CreateArrayReference::7",
+        "instruction": "%13 = getelementptr inbounds %struct.cJSON, ptr %12, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateIntArray::entry",
+        "instruction": "%11 = icmp slt i32 %10, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateIntArray::12",
+        "instruction": "%14 = icmp eq ptr %13, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateIntArray::18",
+        "instruction": "%20 = icmp ne ptr %19, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateIntArray::21",
+        "instruction": "%25 = icmp ult i64 %22, %24",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_CreateIntArray::28",
+        "instruction": "%31 = getelementptr inbounds i32, ptr %29, i64 %30",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateIntArray::28",
+        "instruction": "%36 = icmp ne ptr %35, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateIntArray::39",
+        "instruction": "%41 = icmp ne i64 %40, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_CreateIntArray::42",
+        "instruction": "%45 = getelementptr inbounds %struct.cJSON, ptr %44, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateIntArray::54",
+        "instruction": "%56 = icmp ne ptr %55, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_CreateIntArray::57",
+        "instruction": "%59 = getelementptr inbounds %struct.cJSON, ptr %58, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateIntArray::57",
+        "instruction": "%61 = icmp ne ptr %60, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_CreateIntArray::62",
+        "instruction": "%65 = getelementptr inbounds %struct.cJSON, ptr %64, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_CreateIntArray::62",
+        "instruction": "%67 = getelementptr inbounds %struct.cJSON, ptr %66, i32 0, i32 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateFloatArray::entry",
+        "instruction": "%11 = icmp slt i32 %10, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateFloatArray::12",
+        "instruction": "%14 = icmp eq ptr %13, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateFloatArray::18",
+        "instruction": "%20 = icmp ne ptr %19, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateFloatArray::21",
+        "instruction": "%25 = icmp ult i64 %22, %24",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_CreateFloatArray::28",
+        "instruction": "%31 = getelementptr inbounds float, ptr %29, i64 %30",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateFloatArray::28",
+        "instruction": "%36 = icmp ne ptr %35, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateFloatArray::39",
+        "instruction": "%41 = icmp ne i64 %40, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_CreateFloatArray::42",
+        "instruction": "%45 = getelementptr inbounds %struct.cJSON, ptr %44, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateFloatArray::54",
+        "instruction": "%56 = icmp ne ptr %55, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_CreateFloatArray::57",
+        "instruction": "%59 = getelementptr inbounds %struct.cJSON, ptr %58, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateFloatArray::57",
+        "instruction": "%61 = icmp ne ptr %60, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_CreateFloatArray::62",
+        "instruction": "%65 = getelementptr inbounds %struct.cJSON, ptr %64, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_CreateFloatArray::62",
+        "instruction": "%67 = getelementptr inbounds %struct.cJSON, ptr %66, i32 0, i32 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateDoubleArray::entry",
+        "instruction": "%11 = icmp slt i32 %10, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateDoubleArray::12",
+        "instruction": "%14 = icmp eq ptr %13, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateDoubleArray::18",
+        "instruction": "%20 = icmp ne ptr %19, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateDoubleArray::21",
+        "instruction": "%25 = icmp ult i64 %22, %24",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_CreateDoubleArray::28",
+        "instruction": "%31 = getelementptr inbounds double, ptr %29, i64 %30",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateDoubleArray::28",
+        "instruction": "%35 = icmp ne ptr %34, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateDoubleArray::38",
+        "instruction": "%40 = icmp ne i64 %39, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_CreateDoubleArray::41",
+        "instruction": "%44 = getelementptr inbounds %struct.cJSON, ptr %43, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateDoubleArray::53",
+        "instruction": "%55 = icmp ne ptr %54, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_CreateDoubleArray::56",
+        "instruction": "%58 = getelementptr inbounds %struct.cJSON, ptr %57, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateDoubleArray::56",
+        "instruction": "%60 = icmp ne ptr %59, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_CreateDoubleArray::61",
+        "instruction": "%64 = getelementptr inbounds %struct.cJSON, ptr %63, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_CreateDoubleArray::61",
+        "instruction": "%66 = getelementptr inbounds %struct.cJSON, ptr %65, i32 0, i32 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateStringArray::entry",
+        "instruction": "%11 = icmp slt i32 %10, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateStringArray::12",
+        "instruction": "%14 = icmp eq ptr %13, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateStringArray::18",
+        "instruction": "%20 = icmp ne ptr %19, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateStringArray::21",
+        "instruction": "%25 = icmp ult i64 %22, %24",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_CreateStringArray::28",
+        "instruction": "%31 = getelementptr inbounds ptr, ptr %29, i64 %30",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateStringArray::28",
+        "instruction": "%35 = icmp ne ptr %34, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateStringArray::38",
+        "instruction": "%40 = icmp ne i64 %39, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_CreateStringArray::41",
+        "instruction": "%44 = getelementptr inbounds %struct.cJSON, ptr %43, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateStringArray::53",
+        "instruction": "%55 = icmp ne ptr %54, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_CreateStringArray::56",
+        "instruction": "%58 = getelementptr inbounds %struct.cJSON, ptr %57, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_CreateStringArray::56",
+        "instruction": "%60 = icmp ne ptr %59, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_CreateStringArray::61",
+        "instruction": "%64 = getelementptr inbounds %struct.cJSON, ptr %63, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_CreateStringArray::61",
+        "instruction": "%66 = getelementptr inbounds %struct.cJSON, ptr %65, i32 0, i32 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Duplicate_rec::entry",
+        "instruction": "%13 = icmp ne ptr %12, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Duplicate_rec::15",
+        "instruction": "%18 = icmp ne ptr %17, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Duplicate_rec::20",
+        "instruction": "%22 = getelementptr inbounds %struct.cJSON, ptr %21, i32 0, i32 3",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Duplicate_rec::20",
+        "instruction": "%26 = getelementptr inbounds %struct.cJSON, ptr %25, i32 0, i32 3",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Duplicate_rec::20",
+        "instruction": "%28 = getelementptr inbounds %struct.cJSON, ptr %27, i32 0, i32 5",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Duplicate_rec::20",
+        "instruction": "%31 = getelementptr inbounds %struct.cJSON, ptr %30, i32 0, i32 5",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Duplicate_rec::20",
+        "instruction": "%33 = getelementptr inbounds %struct.cJSON, ptr %32, i32 0, i32 6",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Duplicate_rec::20",
+        "instruction": "%36 = getelementptr inbounds %struct.cJSON, ptr %35, i32 0, i32 6",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Duplicate_rec::20",
+        "instruction": "%38 = getelementptr inbounds %struct.cJSON, ptr %37, i32 0, i32 4",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Duplicate_rec::20",
+        "instruction": "%40 = icmp ne ptr %39, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Duplicate_rec::41",
+        "instruction": "%43 = getelementptr inbounds %struct.cJSON, ptr %42, i32 0, i32 4",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Duplicate_rec::41",
+        "instruction": "%47 = getelementptr inbounds %struct.cJSON, ptr %46, i32 0, i32 4",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Duplicate_rec::41",
+        "instruction": "%49 = getelementptr inbounds %struct.cJSON, ptr %48, i32 0, i32 4",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Duplicate_rec::41",
+        "instruction": "%51 = icmp ne ptr %50, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Duplicate_rec::54",
+        "instruction": "%56 = getelementptr inbounds %struct.cJSON, ptr %55, i32 0, i32 7",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Duplicate_rec::54",
+        "instruction": "%58 = icmp ne ptr %57, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Duplicate_rec::59",
+        "instruction": "%61 = getelementptr inbounds %struct.cJSON, ptr %60, i32 0, i32 3",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Duplicate_rec::59",
+        "instruction": "%64 = icmp ne i32 %63, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Duplicate_rec::65",
+        "instruction": "%67 = getelementptr inbounds %struct.cJSON, ptr %66, i32 0, i32 7",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Duplicate_rec::69",
+        "instruction": "%71 = getelementptr inbounds %struct.cJSON, ptr %70, i32 0, i32 7",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Duplicate_rec::74",
+        "instruction": "%77 = getelementptr inbounds %struct.cJSON, ptr %76, i32 0, i32 7",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Duplicate_rec::74",
+        "instruction": "%79 = getelementptr inbounds %struct.cJSON, ptr %78, i32 0, i32 7",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Duplicate_rec::74",
+        "instruction": "%81 = icmp ne ptr %80, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Duplicate_rec::84",
+        "instruction": "%86 = icmp ne i32 %85, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Duplicate_rec::89",
+        "instruction": "%91 = getelementptr inbounds %struct.cJSON, ptr %90, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Duplicate_rec::93",
+        "instruction": "%95 = icmp ne ptr %94, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Duplicate_rec::96",
+        "instruction": "%98 = icmp uge i64 %97, 10000",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Duplicate_rec::100",
+        "instruction": "%106 = icmp ne ptr %105, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Duplicate_rec::108",
+        "instruction": "%110 = icmp ne ptr %109, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Duplicate_rec::111",
+        "instruction": "%114 = getelementptr inbounds %struct.cJSON, ptr %113, i32 0, i32 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Duplicate_rec::111",
+        "instruction": "%117 = getelementptr inbounds %struct.cJSON, ptr %116, i32 0, i32 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Duplicate_rec::119",
+        "instruction": "%122 = getelementptr inbounds %struct.cJSON, ptr %121, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Duplicate_rec::124",
+        "instruction": "%126 = getelementptr inbounds %struct.cJSON, ptr %125, i32 0, i32 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Duplicate_rec::128",
+        "instruction": "%130 = icmp ne ptr %129, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Duplicate_rec::131",
+        "instruction": "%133 = getelementptr inbounds %struct.cJSON, ptr %132, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Duplicate_rec::131",
+        "instruction": "%135 = icmp ne ptr %134, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Duplicate_rec::136",
+        "instruction": "%139 = getelementptr inbounds %struct.cJSON, ptr %138, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Duplicate_rec::136",
+        "instruction": "%141 = getelementptr inbounds %struct.cJSON, ptr %140, i32 0, i32 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Duplicate_rec::144",
+        "instruction": "%146 = icmp ne ptr %145, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Minify::entry",
+        "instruction": "%6 = icmp eq ptr %5, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Minify::9",
+        "instruction": "%11 = getelementptr inbounds i8, ptr %10, i64 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Minify::9",
+        "instruction": "%14 = icmp ne i32 %13, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Minify::15",
+        "instruction": "%17 = getelementptr inbounds i8, ptr %16, i64 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Minify::20",
+        "instruction": "%22 = getelementptr inbounds i8, ptr %21, i32 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Minify::23",
+        "instruction": "%25 = getelementptr inbounds i8, ptr %24, i64 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Minify::23",
+        "instruction": "%28 = icmp eq i32 %27, 47",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Minify::30",
+        "instruction": "%32 = getelementptr inbounds i8, ptr %31, i64 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Minify::30",
+        "instruction": "%35 = icmp eq i32 %34, 42",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Minify::37",
+        "instruction": "%39 = getelementptr inbounds i8, ptr %38, i32 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Minify::43",
+        "instruction": "%45 = getelementptr inbounds i8, ptr %44, i64 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Minify::43",
+        "instruction": "%48 = getelementptr inbounds i8, ptr %47, i64 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Minify::43",
+        "instruction": "%50 = getelementptr inbounds i8, ptr %49, i32 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Minify::43",
+        "instruction": "%52 = getelementptr inbounds i8, ptr %51, i32 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_IsInvalid::entry",
+        "instruction": "%5 = icmp eq ptr %4, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_IsInvalid::7",
+        "instruction": "%9 = getelementptr inbounds %struct.cJSON, ptr %8, i32 0, i32 3",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_IsInvalid::7",
+        "instruction": "%12 = icmp eq i32 %11, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_IsFalse::entry",
+        "instruction": "%5 = icmp eq ptr %4, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_IsFalse::7",
+        "instruction": "%9 = getelementptr inbounds %struct.cJSON, ptr %8, i32 0, i32 3",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_IsFalse::7",
+        "instruction": "%12 = icmp eq i32 %11, 1",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_IsTrue::entry",
+        "instruction": "%5 = icmp eq ptr %4, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_IsTrue::7",
+        "instruction": "%9 = getelementptr inbounds %struct.cJSON, ptr %8, i32 0, i32 3",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_IsTrue::7",
+        "instruction": "%12 = icmp eq i32 %11, 2",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_IsBool::entry",
+        "instruction": "%5 = icmp eq ptr %4, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_IsBool::7",
+        "instruction": "%9 = getelementptr inbounds %struct.cJSON, ptr %8, i32 0, i32 3",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_IsBool::7",
+        "instruction": "%12 = icmp ne i32 %11, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_IsNull::entry",
+        "instruction": "%5 = icmp eq ptr %4, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_IsNull::7",
+        "instruction": "%9 = getelementptr inbounds %struct.cJSON, ptr %8, i32 0, i32 3",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_IsNull::7",
+        "instruction": "%12 = icmp eq i32 %11, 4",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_IsArray::entry",
+        "instruction": "%5 = icmp eq ptr %4, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_IsArray::7",
+        "instruction": "%9 = getelementptr inbounds %struct.cJSON, ptr %8, i32 0, i32 3",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_IsArray::7",
+        "instruction": "%12 = icmp eq i32 %11, 32",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_IsObject::entry",
+        "instruction": "%5 = icmp eq ptr %4, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_IsObject::7",
+        "instruction": "%9 = getelementptr inbounds %struct.cJSON, ptr %8, i32 0, i32 3",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_IsObject::7",
+        "instruction": "%12 = icmp eq i32 %11, 64",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_IsRaw::entry",
+        "instruction": "%5 = icmp eq ptr %4, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_IsRaw::7",
+        "instruction": "%9 = getelementptr inbounds %struct.cJSON, ptr %8, i32 0, i32 3",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_IsRaw::7",
+        "instruction": "%12 = icmp eq i32 %11, 128",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Compare::entry",
+        "instruction": "%13 = icmp eq ptr %12, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Compare::14",
+        "instruction": "%16 = icmp eq ptr %15, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Compare::17",
+        "instruction": "%19 = getelementptr inbounds %struct.cJSON, ptr %18, i32 0, i32 3",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Compare::17",
+        "instruction": "%23 = getelementptr inbounds %struct.cJSON, ptr %22, i32 0, i32 3",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Compare::17",
+        "instruction": "%26 = icmp ne i32 %21, %25",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Compare::28",
+        "instruction": "%30 = getelementptr inbounds %struct.cJSON, ptr %29, i32 0, i32 3",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Compare::35",
+        "instruction": "%38 = icmp eq ptr %36, %37",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Compare::40",
+        "instruction": "%42 = getelementptr inbounds %struct.cJSON, ptr %41, i32 0, i32 3",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Compare::46",
+        "instruction": "%48 = getelementptr inbounds %struct.cJSON, ptr %47, i32 0, i32 6",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Compare::46",
+        "instruction": "%51 = getelementptr inbounds %struct.cJSON, ptr %50, i32 0, i32 6",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Compare::46",
+        "instruction": "%54 = icmp ne i32 %53, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Compare::57",
+        "instruction": "%59 = getelementptr inbounds %struct.cJSON, ptr %58, i32 0, i32 4",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Compare::57",
+        "instruction": "%61 = icmp eq ptr %60, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Compare::62",
+        "instruction": "%64 = getelementptr inbounds %struct.cJSON, ptr %63, i32 0, i32 4",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Compare::62",
+        "instruction": "%66 = icmp eq ptr %65, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Compare::68",
+        "instruction": "%70 = getelementptr inbounds %struct.cJSON, ptr %69, i32 0, i32 4",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Compare::68",
+        "instruction": "%73 = getelementptr inbounds %struct.cJSON, ptr %72, i32 0, i32 4",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Compare::68",
+        "instruction": "%76 = icmp eq i32 %75, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Compare::79",
+        "instruction": "%81 = getelementptr inbounds %struct.cJSON, ptr %80, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Compare::79",
+        "instruction": "%84 = getelementptr inbounds %struct.cJSON, ptr %83, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Compare::86",
+        "instruction": "%88 = icmp ne ptr %87, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Compare::89",
+        "instruction": "%91 = icmp ne ptr %90, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Compare::94",
+        "instruction": "%99 = icmp ne i32 %98, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Compare::101",
+        "instruction": "%103 = getelementptr inbounds %struct.cJSON, ptr %102, i32 0, i32 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Compare::101",
+        "instruction": "%106 = getelementptr inbounds %struct.cJSON, ptr %105, i32 0, i32 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Compare::108",
+        "instruction": "%111 = icmp ne ptr %109, %110",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Compare::114",
+        "instruction": "%116 = icmp ne ptr %115, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Compare::117",
+        "instruction": "%119 = getelementptr inbounds %struct.cJSON, ptr %118, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Compare::124",
+        "instruction": "%126 = icmp ne ptr %125, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Compare::127",
+        "instruction": "%130 = getelementptr inbounds %struct.cJSON, ptr %129, i32 0, i32 7",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Compare::127",
+        "instruction": "%135 = icmp eq ptr %134, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Compare::137",
+        "instruction": "%142 = icmp ne i32 %141, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Compare::145",
+        "instruction": "%147 = getelementptr inbounds %struct.cJSON, ptr %146, i32 0, i32 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Compare::149",
+        "instruction": "%151 = icmp ne ptr %150, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Compare::152",
+        "instruction": "%154 = getelementptr inbounds %struct.cJSON, ptr %153, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Compare::159",
+        "instruction": "%161 = icmp ne ptr %160, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Compare::162",
+        "instruction": "%165 = getelementptr inbounds %struct.cJSON, ptr %164, i32 0, i32 7",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Compare::162",
+        "instruction": "%170 = icmp eq ptr %169, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSON_Compare::172",
+        "instruction": "%177 = icmp ne i32 %176, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSON_Compare::180",
+        "instruction": "%182 = getelementptr inbounds %struct.cJSON, ptr %181, i32 0, i32 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "main::entry",
+        "instruction": "%11 = icmp ne ptr %10, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "main::13",
+        "instruction": "%17 = icmp ne ptr %16, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "main::18",
+        "instruction": "%21 = icmp ne i32 %20, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "main::22",
+        "instruction": "%26 = icmp ne ptr %25, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "main::27",
+        "instruction": "%30 = icmp ne i32 %29, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "main::32",
+        "instruction": "%36 = icmp ne ptr %35, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "main::37",
+        "instruction": "%40 = icmp ne i32 %39, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "main::43",
+        "instruction": "%47 = icmp ne ptr %46, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSONUtils_FindPointerFromObjectTo::entry",
+        "instruction": "%12 = icmp eq ptr %11, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSONUtils_FindPointerFromObjectTo::13",
+        "instruction": "%15 = icmp eq ptr %14, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSONUtils_FindPointerFromObjectTo::17",
+        "instruction": "%20 = icmp eq ptr %18, %19",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSONUtils_FindPointerFromObjectTo::23",
+        "instruction": "%25 = getelementptr inbounds %struct.cJSON, ptr %24, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSONUtils_FindPointerFromObjectTo::27",
+        "instruction": "%29 = icmp ne ptr %28, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSONUtils_FindPointerFromObjectTo::30",
+        "instruction": "%35 = icmp ne ptr %34, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSONUtils_FindPointerFromObjectTo::36",
+        "instruction": "%39 = icmp ne i32 %38, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSONUtils_FindPointerFromObjectTo::40",
+        "instruction": "%47 = icmp ugt i64 %46, -1",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSONUtils_FindPointerFromObjectTo::58",
+        "instruction": "%61 = icmp ne i32 %60, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSONUtils_FindPointerFromObjectTo::62",
+        "instruction": "%66 = getelementptr inbounds %struct.cJSON, ptr %65, i32 0, i32 7",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSONUtils_FindPointerFromObjectTo::62",
+        "instruction": "%73 = getelementptr inbounds i8, ptr %72, i64 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSONUtils_FindPointerFromObjectTo::62",
+        "instruction": "%75 = getelementptr inbounds i8, ptr %74, i64 1",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSONUtils_FindPointerFromObjectTo::62",
+        "instruction": "%77 = getelementptr inbounds %struct.cJSON, ptr %76, i32 0, i32 7",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSONUtils_FindPointerFromObjectTo::87",
+        "instruction": "%89 = getelementptr inbounds %struct.cJSON, ptr %88, i32 0, i32 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSONUtils_ApplyPatches::entry",
+        "instruction": "%10 = icmp ne i32 %9, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSONUtils_ApplyPatches::12",
+        "instruction": "%14 = icmp ne ptr %13, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSONUtils_ApplyPatches::15",
+        "instruction": "%17 = getelementptr inbounds %struct.cJSON, ptr %16, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSONUtils_ApplyPatches::20",
+        "instruction": "%22 = icmp ne ptr %21, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSONUtils_ApplyPatches::23",
+        "instruction": "%28 = icmp ne i32 %27, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSONUtils_ApplyPatches::31",
+        "instruction": "%33 = getelementptr inbounds %struct.cJSON, ptr %32, i32 0, i32 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSONUtils_ApplyPatchesCaseSensitive::entry",
+        "instruction": "%10 = icmp ne i32 %9, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSONUtils_ApplyPatchesCaseSensitive::12",
+        "instruction": "%14 = icmp ne ptr %13, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSONUtils_ApplyPatchesCaseSensitive::15",
+        "instruction": "%17 = getelementptr inbounds %struct.cJSON, ptr %16, i32 0, i32 2",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSONUtils_ApplyPatchesCaseSensitive::20",
+        "instruction": "%22 = icmp ne ptr %21, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSONUtils_ApplyPatchesCaseSensitive::23",
+        "instruction": "%28 = icmp ne i32 %27, 0",
+        "opcode": "icmp"
+      },
+      {
+        "type": "bounds_check",
+        "basic_block": "cJSONUtils_ApplyPatchesCaseSensitive::31",
+        "instruction": "%33 = getelementptr inbounds %struct.cJSON, ptr %32, i32 0, i32 0",
+        "opcode": "getelementptr"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSONUtils_GeneratePatches::entry",
+        "instruction": "%8 = icmp eq ptr %7, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSONUtils_GeneratePatches::9",
+        "instruction": "%11 = icmp eq ptr %10, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSONUtils_GeneratePatchesCaseSensitive::entry",
+        "instruction": "%8 = icmp eq ptr %7, null",
+        "opcode": "icmp"
+      },
+      {
+        "type": "comparison",
+        "basic_block": "cJSONUtils_GeneratePatchesCaseSensitive::9",
+        "instruction": "%11 = icmp eq ptr %10, null",
+        "opcode": "icmp"
+      }
+    ],
+    "critical_functions": [
+      "cJSON_Compare",
+      "cJSON_Duplicate_rec",
+      "cJSON_ParseWithLengthOpts",
+      "cJSONUtils_FindPointerFromObjectTo",
+      "cJSON_ReplaceItemViaPointer",
+      "cJSON_CreateFloatArray",
+      "cJSON_CreateStringArray",
+      "cJSON_CreateIntArray",
+      "cJSON_CreateDoubleArray",
+      "cJSON_Minify",
+      "cJSON_DetachItemViaPointer",
+      "cJSON_SetValuestring",
+      "main",
+      "cJSON_Delete",
+      "cJSONUtils_ApplyPatchesCaseSensitive",
+      "cJSON_InitHooks",
+      "cJSON_InsertItemInArray",
+      "cJSONUtils_ApplyPatches",
+      "cJSON_SetNumberHelper",
+      "cJSON_CreateNumber",
+      "cJSON_PrintBuffered",
+      "cJSONUtils_GeneratePatchesCaseSensitive",
+      "cJSON_GetArraySize",
+      "cJSON_Print",
+      "cJSON_PrintPreallocated",
+      "cJSON_IsString",
+      "cJSON_AddItemReferenceToObject",
+      "cJSONUtils_GeneratePatches",
+      "cJSON_IsInvalid",
+      "cJSON_CreateRaw",
+      "cJSON_CreateArrayReference",
+      "cJSON_CreateNull",
+      "cJSON_IsBool",
+      "cJSON_CreateArray",
+      "cJSON_GetNumberValue",
+      "cJSON_IsNull",
+      "cJSON_IsObject",
+      "cJSON_CreateObject",
+      "cJSON_IsRaw",
+      "cJSON_IsFalse",
+      "cJSON_CreateStringReference",
+      "cJSON_CreateTrue",
+      "cJSON_CreateFalse",
+      "cJSON_IsArray",
+      "cJSON_CreateString",
+      "cJSON_IsNumber",
+      "cJSON_GetStringValue",
+      "cJSON_IsTrue",
+      "cJSON_CreateBool",
+      "cJSON_CreateObjectReference",
+      "cJSON_ReplaceItemInArray",
+      "cJSON_AddArrayToObject",
+      "cJSON_AddTrueToObject",
+      "cJSON_AddObjectToObject",
+      "cJSON_GetErrorPtr",
+      "cJSON_GetArrayItem",
+      "cJSONUtils_GenerateMergePatchCaseSensitive",
+      "cJSON_AddBoolToObject",
+      "cJSON_AddItemReferenceToArray",
+      "cJSON_ParseWithOpts",
+      "cJSON_free",
+      "cJSON_AddRawToObject",
+      "cJSON_AddNumberToObject",
+      "cJSONUtils_SortObjectCaseSensitive",
+      "cJSON_AddStringToObject",
+      "cJSON_AddNullToObject",
+      "cJSON_AddFalseToObject",
+      "cJSONUtils_AddPatchToArray",
+      "cJSON_DetachItemFromArray"
+    ]
+  },
+  "taint_analysis_summary": {
+    "total_tainted_variables": 136,
+    "total_tainted_functions": 90,
+    "total_taint_sources": 1,
+    "total_taint_flows": 136
+  },
+  "pruning_statistics": {
+    "original_functions": 106,
+    "retained_functions": 139,
+    "functions_removed": -33,
+    "function_reduction_percent": -31.132075471698112,
+    "original_blocks": 583,
+    "retained_blocks": 393,
+    "blocks_removed": 190,
+    "block_reduction_percent": 32.59005145797599,
+    "original_globals": 2,
+    "retained_globals": 2,
+    "globals_removed": 0,
+    "global_reduction_percent": 0.0,
+    "original_file_size_bytes": 461794
+  },
+  "cfg_preparation": {
+    "reduced_ir_ready": true,
+    "retained_functions": [
+      "cJSON_GetStringValue",
+      "cJSON_free",
+      "cJSON_IsNumber",
+      "cJSON_CreateObject",
+      "cJSON_GetArrayItem",
+      "cJSONUtils_GenerateMergePatchCaseSensitive",
+      "detach_item_from_array",
+      "cJSON_IsInvalid",
+      "print_number",
+      "cJSON_Print",
+      "sort_object",
+      "cJSON_CreateTrue",
+      "cJSON_AddFalseToObject",
+      "sort_list",
+      "cJSON_GetArraySize",
+      "strtod",
+      "cJSON_CreateString",
+      "cJSON_IsObject",
+      "cJSON_CreateObjectReference",
+      "cJSON_Duplicate_rec",
+      "cJSON_PrintPreallocated",
+      "cJSONUtils_GeneratePatchesCaseSensitive",
+      "print_string",
+      "cJSON_GetObjectItemCaseSensitive",
+      "cJSON_CreateBool",
+      "cJSON_DetachItemFromObjectCaseSensitive",
+      "cJSONUtils_FindPointerFromObjectTo",
+      "cJSON_malloc",
+      "cJSON_CreateNull",
+      "strlen",
+      "strcpy",
+      "cJSON_ReplaceItemInArray",
+      "cJSON_Duplicate",
+      "parse_hex4",
+      "cJSON_DeleteItemFromObject",
+      "cJSON_AddObjectToObject",
+      "cJSON_Compare",
+      "cJSON_AddRawToObject",
+      "cJSON_ReplaceItemViaPointer",
+      "skip_oneline_comment",
+      "cJSON_IsString",
+      "suffix_object",
+      "cJSON_CreateArrayReference",
+      "decode_array_index_from_pointer",
+      "skip_utf8_bom",
+      "parse_array",
+      "apply_patch",
+      "utf16_literal_to_utf8",
+      "cJSON_PrintBuffered",
+      "cJSON_CreateStringArray",
+      "print_value",
+      "strcat",
+      "cJSONUtils_strdup",
+      "cJSONUtils_AddPatchToArray",
+      "compose_patch",
+      "cJSON_DetachItemFromObject",
+      "cJSON_CreateNumber",
+      "cast_away_const",
+      "create_reference",
+      "__isoc99_sscanf",
+      "parse_number",
+      "cJSON_AddItemReferenceToObject",
+      "cJSON_CreateArray",
+      "merge_patch",
+      "cJSON_New_Item",
+      "cJSON_GetErrorPtr",
+      "strcmp",
+      "cJSON_SetValuestring",
+      "cJSON_DetachItemViaPointer",
+      "cJSON_GetObjectItem",
+      "get_array_item",
+      "cJSON_IsRaw",
+      "cJSON_IsBool",
+      "cJSON_CreateIntArray",
+      "cJSON_Delete",
+      "main",
+      "cJSON_ParseWithOpts",
+      "cJSON_IsTrue",
+      "cJSON_AddStringToObject",
+      "cJSON_AddArrayToObject",
+      "ensure",
+      "add_item_to_object",
+      "strncmp",
+      "print_object",
+      "buffer_skip_whitespace",
+      "cJSON_GetNumberValue",
+      "get_object_item",
+      "detach_path",
+      "add_item_to_array",
+      "replace_item_in_object",
+      "print_array",
+      "strrchr",
+      "cJSON_Parse",
+      "pointer_encoded_length",
+      "cJSONUtils_ApplyPatches",
+      "cJSON_CreateDoubleArray",
+      "cJSON_DetachItemFromArray",
+      "compare_double",
+      "generate_merge_patch",
+      "cJSON_ParseWithLengthOpts",
+      "compare_strings",
+      "compare_pointers",
+      "cJSON_IsNull",
+      "cJSON_AddItemToArray",
+      "skip_multiline_comment",
+      "case_insensitive_strcmp",
+      "cJSON_CreateFloatArray",
+      "cJSON_InsertItemInArray",
+      "cJSON_InitHooks",
+      "compare_json",
+      "cJSON_SetNumberHelper",
+      "sprintf",
+      "cJSON_AddBoolToObject",
+      "cJSON_Minify",
+      "decode_patch_operation",
+      "cJSON_CreateFalse",
+      "update_offset",
+      "cJSON_CreateStringReference",
+      "print_string_ptr",
+      "decode_pointer_inplace",
+      "cJSON_AddTrueToObject",
+      "cJSON_CreateRaw",
+      "tolower",
+      "get_item_from_pointer",
+      "minify_string",
+      "cJSON_AddItemToObject",
+      "cJSONUtils_SortObjectCaseSensitive",
+      "cJSON_IsFalse",
+      "cJSON_DeleteItemFromObjectCaseSensitive",
+      "cJSON_AddNullToObject",
+      "cJSON_AddItemReferenceToArray",
+      "cJSON_IsArray",
+      "cJSON_strdup",
+      "cJSON_AddNumberToObject",
+      "cJSONUtils_GeneratePatches",
+      "cJSONUtils_ApplyPatchesCaseSensitive",
+      "encode_string_as_pointer",
+      "parse_value",
+      "create_patches"
+    ],
+    "removed_functions": [
+      "cJSON_Version",
+      "cJSONUtils_GenerateMergePatch",
+      "cJSON_ReplaceItemInObjectCaseSensitive",
+      "cJSONUtils_MergePatchCaseSensitive",
+      "cJSON_AddItemToObjectCS",
+      "cJSON_ParseWithLength",
+      "cJSONUtils_GetPointer",
+      "cJSONUtils_MergePatch",
+      "cJSONUtils_GetPointerCaseSensitive",
+      "cJSON_HasObjectItem",
+      "realloc",
+      "cJSON_PrintUnformatted",
+      "cJSON_ReplaceItemInObject",
+      "cJSONUtils_SortObject",
+      "free",
+      "cJSON_DeleteItemFromArray"
+    ]
+  }
+}

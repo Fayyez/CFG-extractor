@@ -1,0 +1,33 @@
+# Cursor AI – Project-Specific Rules
+
+## Goals Reference
+1. Identify IR regions related to input processing & validation.
+2. Perform recursive taint tracking over SSA.
+3. Produce a reduced `.ll` and its CFG (graph).
+4. Derive a sample context-free grammar, output JSON.
+
+## Directory Conventions
+- **Analysis code** lives in `src/analysis/`. One module per phase.
+- **CLI entry point**: `src/cli/main.py`.
+- **Tests**: mirror package structure under `tests/`.
+- **Design docs**: `docs/`.
+
+## Coding Standards
+- Python 3.11+, `typing` annotations mandatory.
+- Public functions & classes need Google-style docstrings.
+- Keep modules ≤500 LOC; refactor if bigger.
+- Use `black` and `ruff` for formatting & linting.
+
+
+## AI Agent Workflow
+1. **Understand**: Before any change, perform semantic search across `src/analysis/` and docs to build full context.
+2. **Parallelism**: When gathering context, run searches / file reads in parallel.
+3. **Edits**: Use granular `edit_file`; never rewrite whole files unless necessary.
+4. **Updates**: If architecture changes, update `plan.md` and this `.cursor` file.
+5. **Memory**: Persist user-level long-term preferences (tool choices, conventions).
+
+## Out-of-Scope Actions
+- No direct network calls inside analysis modules.
+- Do not commit generated `.ll` or CFG DOT files to version control.
+
+*(Auto-generated rules: 2025-07-30)* 
